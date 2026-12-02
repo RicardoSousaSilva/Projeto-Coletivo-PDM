@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:gravity="center" android:orientation="vertical">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Perfil (placeholder)" />
-    <Button android:id="@+id/btnLogout" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:text="Terminar sessão" />
+    android:gravity="center_horizontal" android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView android:id="@+id/txtNome" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="32dp"
+        android:textSize="26sp" android:textStyle="bold" />
+    <TextView android:id="@+id/txtEmail" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+
+    <RatingBar android:id="@+id/ratingMedia" style="?android:attr/ratingBarStyleIndicator"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:isIndicator="true"
+        android:numStars="5" android:stepSize="0.1" />
+    <TextView android:id="@+id/txtNota" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+
+    <Button android:id="@+id/btnLogout" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="32dp"
+        android:text="Terminar sessão" />
+
+    <!-- TEMPORÁRIO: apagar quando o fluxo real chegar à avaliação -->
+    <Button android:id="@+id/btnTesteAvaliar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:text="Testar avaliação (temporário)" />
 </LinearLayout>

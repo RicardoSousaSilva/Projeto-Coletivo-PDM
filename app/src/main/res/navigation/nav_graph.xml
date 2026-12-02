@@ -38,6 +38,9 @@
         <action
             android:id="@+id/action_payment_to_profile"
             app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_payment_to_rating"
+            app:destination="@id/ratingFragment" />
     </fragment>
 
     <fragment
@@ -47,6 +50,23 @@
         <action
             android:id="@+id/action_profile_to_login"
             app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_profile_to_rating"
+            app:destination="@id/ratingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ratingFragment"
+        android:name="pt.ubi.pdm.projeto.RatingFragment"
+        android:label="Avaliação">
+        <argument
+            android:name="lobbyId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_rating_to_home"
+            app:destination="@id/homeFragment"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
     </fragment>
