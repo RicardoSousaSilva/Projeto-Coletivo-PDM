@@ -1,25 +1,28 @@
 package pt.ubi.pdm.projeto
 
 import android.os.Bundle
-import android.util.Log
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.google.firebase.Firebase
-import com.google.firebase.firestore.firestore
+import androidx.navigation.fragment.NavHostFragment
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        val navHost = supportFragmentManager
+            .findFragmentById(R.id.nav_host) as NavHostFragment
+        val navController = navHost.navController
+
+        // Só define o grafo na primeira criação (o Android restaura o estado depois)
+        if (savedInstanceState == null) {
+            val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+            // Se já há sessão iniciada, vai direto ao ecrã principal
+            graph.setStartDestination(
+                if (FirebaseAuth.getInstance().currentUser != null) R.id.homeFragment
+                else R.id.loginFragment
+            )
+            navController.setGraph(graph, null)
         }
-
-
     }
 }

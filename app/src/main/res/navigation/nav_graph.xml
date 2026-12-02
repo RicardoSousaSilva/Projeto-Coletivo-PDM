@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="pt.ubi.pdm.projeto.LoginFragment"
+        android:label="Login">
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="pt.ubi.pdm.projeto.HomeFragment"
+        android:label="Principal">
+        <action
+            android:id="@+id/action_home_to_payment"
+            app:destination="@id/paymentFragment" />
+        <action
+            android:id="@+id/action_home_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/paymentFragment"
+        android:name="pt.ubi.pdm.projeto.PaymentFragment"
+        android:label="Pagamento">
+        <!-- O ecrã do lobby (pessoa B) passa o id do lobby aqui -->
+        <argument
+            android:name="lobbyId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_payment_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="pt.ubi.pdm.projeto.ProfileFragment"
+        android:label="Perfil">
+        <action
+            android:id="@+id/action_profile_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+</navigation>
