@@ -41,10 +41,15 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             findNavController().navigate(
                 R.id.action_profile_to_rating, bundleOf("lobbyId" to "teste1"))
         }
+        // TEMPORÁRIO: abre o pagamento com o lobby de teste
+        view.findViewById<Button>(R.id.btnTestePagar).setOnClickListener {
+            findNavController().navigate(R.id.paymentFragment, bundleOf("lobbyId" to "teste1"))
+        }
     }
 
     override fun onDestroyView() {
         listener?.remove() // pára de ouvir quando o ecrã fecha
         super.onDestroyView()
     }
+
 }
