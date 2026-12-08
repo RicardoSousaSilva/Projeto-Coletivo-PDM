@@ -17,7 +17,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="pt.ubi.pdm.projeto.HomeFragment"
+        android:name="pt.ubi.pdm.projeto.ui.map.MapFragment"
         android:label="Principal">
         <action
             android:id="@+id/action_home_to_payment"

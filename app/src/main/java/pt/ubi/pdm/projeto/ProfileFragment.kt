@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ListenerRegistration
+import pt.ubi.pdm.projeto.ui.nav.deslizarParaMudarDeAba
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
@@ -17,6 +18,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private var listener: ListenerRegistration? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        // Deslizar da esquerda para a direita volta ao ecrã principal
+        view.deslizarParaMudarDeAba(findNavController())
+
         val uid = FirebaseAuth.getInstance().currentUser?.uid
 
         listener = uid?.let {
