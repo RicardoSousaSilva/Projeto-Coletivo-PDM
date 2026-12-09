@@ -68,6 +68,14 @@
             android:layout_marginTop="24dp"
             android:text="Entrar" />
 
+        <Button
+            android:id="@+id/btnGoogle"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Continuar com Google" />
+
         <ProgressBar
             android:id="@+id/progress"
             android:layout_width="wrap_content"

@@ -21,6 +21,11 @@ class AuthViewModel : ViewModel() {
         repo.login(email, password) { erro -> _state.value = resultado(erro) }
     }
 
+    fun loginGoogle(idToken: String) {
+        _state.value = AuthState.Loading
+        repo.loginComGoogle(idToken) { erro -> _state.value = resultado(erro) }
+    }
+
     fun register(nome: String, email: String, password: String) {
         _state.value = AuthState.Loading
         repo.register(nome, email, password) { erro -> _state.value = resultado(erro) }
