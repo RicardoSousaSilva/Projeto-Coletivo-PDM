@@ -20,13 +20,4 @@
     <Button android:id="@+id/btnLogout" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="32dp"
         android:text="Terminar sessão" />
-
-    <!-- TEMPORÁRIO: apagar quando o fluxo real chegar à avaliação -->
-    <Button android:id="@+id/btnTesteAvaliar" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:text="Testar avaliação (temporário)" />
-
-    <Button android:id="@+id/btnTestePagar" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:text="Testar pagamento (temporário)" />
 </LinearLayout>

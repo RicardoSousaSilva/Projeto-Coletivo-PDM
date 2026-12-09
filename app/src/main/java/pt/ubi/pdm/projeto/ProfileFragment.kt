@@ -39,16 +39,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             FirebaseAuth.getInstance().signOut()
             findNavController().navigate(R.id.action_profile_to_login)
         }
-
-        // TEMPORÁRIO: abre a avaliação com um lobby de teste
-        view.findViewById<Button>(R.id.btnTesteAvaliar).setOnClickListener {
-            findNavController().navigate(
-                R.id.action_profile_to_rating, bundleOf("lobbyId" to "teste1"))
-        }
-        // TEMPORÁRIO: abre o pagamento com o lobby de teste
-        view.findViewById<Button>(R.id.btnTestePagar).setOnClickListener {
-            findNavController().navigate(R.id.paymentFragment, bundleOf("lobbyId" to "teste1"))
-        }
     }
 
     override fun onDestroyView() {
