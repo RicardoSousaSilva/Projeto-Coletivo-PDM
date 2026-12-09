@@ -15,6 +15,8 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import pt.ubi.pdm.projeto.R
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 
 // Folha com a lista de lobbies do destino pesquisado (ocupa metade do ecrã).
 class ListaLobbiesSheet : BottomSheetDialogFragment() {
@@ -23,8 +25,10 @@ class ListaLobbiesSheet : BottomSheetDialogFragment() {
     private val viewModel: MapViewModel by viewModels(ownerProducer = { requireParentFragment() })
 
     private val adaptador = LobbyAdapter { lobby ->
-        // TEMPORÁRIO: no passo 4 isto abre o detalhe do lobby
-        Toast.makeText(requireContext(), "Detalhe do lobby: passo 4 (${lobby.destino})", Toast.LENGTH_SHORT).show()
+        // Guarda o controlador antes de fechar a folha
+        val nav = requireParentFragment().findNavController()
+        viewModel.fecharLista()
+        nav.navigate(R.id.lobbyFragment, bundleOf("lobbyId" to lobby.id))
     }
 
     // Avisa o mapa de onde está o topo da folha, para ele a acompanhar ao subir e descer

@@ -15,9 +15,11 @@ data class Lobby(
     val destinoLng: Double = 0.0,
     val fechaEm: Timestamp? = null,   // instante de fecho (cada telemóvel calcula o tempo restante)
     val lotacao: Int = 4,
-    val estado: String = "aberto",    // "aberto" | "fechado" | "em_viagem"
+    val estado: String = "aberto",    // "aberto" | "fechado" | "cancelado"
     val membros: List<String> = emptyList(),
-    val precoTotal: Double = 0.0
+    val precoTotal: Double = 0.0,
+    val cancelaAte: Timestamp? = null, // fim da janela de cancelamento (só quando fechado)
+    val janelaCancelS: Int = 10        // 5, 10 ou 15 segundos
 ) {
     fun precoPorPessoa(): Double = if (lotacao > 0) precoTotal / lotacao else 0.0
 }

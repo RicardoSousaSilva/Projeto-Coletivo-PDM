@@ -32,6 +32,7 @@ import pt.ubi.pdm.projeto.R
 import pt.ubi.pdm.projeto.data.LocalPesquisado
 import pt.ubi.pdm.projeto.databinding.FragmentMapBinding
 import pt.ubi.pdm.projeto.ui.nav.deslizarParaMudarDeAba
+import androidx.core.os.bundleOf
 
 class MapFragment : Fragment() {
 
@@ -75,7 +76,15 @@ class MapFragment : Fragment() {
 
         // TEMPORÁRIO: o botão passa a abrir o ecrã de criar lobby no passo 3
         binding.btnCriarLobby.setOnClickListener {
-            mostrarMensagem("Criar lobby: passo 3 (ainda não implementado).")
+            val d = viewModel.destino.value
+            if (d == null) {
+                mostrarMensagem("Pesquisa primeiro o destino da viagem.")
+            } else {
+                findNavController().navigate(
+                    R.id.criarLobbyFragment,
+                    bundleOf("destinoNome" to d.nome, "destinoLat" to d.lat, "destinoLng" to d.lng)
+                )
+            }
         }
 
         observarDados()
