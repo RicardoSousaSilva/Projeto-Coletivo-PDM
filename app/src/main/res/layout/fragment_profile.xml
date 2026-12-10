@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:gravity="center_horizontal" android:orientation="vertical"
     android:padding="24dp">
@@ -17,7 +18,31 @@
     <TextView android:id="@+id/txtNota" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:layout_marginTop="4dp" />
 
-    <Button android:id="@+id/btnLogout" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="32dp"
-        android:text="Terminar sessão" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="32dp" android:text="Aparência" android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleTema" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        app:singleSelection="true" app:selectionRequired="true">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTemaClaro" style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Claro"
+            android:textColor="@color/tab_texto" app:backgroundTint="@color/tab_fundo" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTemaEscuro" style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Escuro"
+            android:textColor="@color/tab_texto" app:backgroundTint="@color/tab_fundo" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTemaSistema" style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Sistema"
+            android:textColor="@color/tab_texto" app:backgroundTint="@color/tab_fundo" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <Button android:id="@+id/btnLogout" style="@style/Widget.Projeto.Button.Outlined"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="32dp" android:text="Terminar sessão" />
 </LinearLayout>

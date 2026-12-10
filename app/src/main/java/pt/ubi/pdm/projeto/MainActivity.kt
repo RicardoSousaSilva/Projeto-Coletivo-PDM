@@ -14,6 +14,7 @@ import pt.ubi.pdm.projeto.ui.nav.irParaAba
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        Tema.aplicarGuardado(this)
         super.onCreate(savedInstanceState)
 
         // (Pessoa B) Configuração do osmdroid, antes de criar qualquer MapView
@@ -36,16 +37,15 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host) as NavHostFragment
         val navController = navHost.navController
 
-        // Só define o grafo na primeira criação (o Android restaura o estado depois)
-        if (savedInstanceState == null) {
-            val graph = navController.navInflater.inflate(R.navigation.nav_graph)
-            // Se já há sessão iniciada, vai direto ao ecrã principal
-            graph.setStartDestination(
-                if (FirebaseAuth.getInstance().currentUser != null) R.id.homeFragment
-                else R.id.loginFragment
-            )
-            navController.setGraph(graph, null)
-        }
+        // Define sempre o grafo. Quando a Activity é recriada (mudança de tema, rotação),
+        // o NavController repõe aqui a pilha de ecrãs que tinha guardado, e o destino
+        // inicial só conta se não houver estado guardado.
+        val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+        graph.setStartDestination(
+            if (FirebaseAuth.getInstance().currentUser != null) R.id.homeFragment
+            else R.id.loginFragment
+        )
+        navController.setGraph(graph, null)
 
         // Barra de abas: os ids dos itens são os ids dos destinos
         val barra = findViewById<BottomNavigationView>(R.id.barraAbas)

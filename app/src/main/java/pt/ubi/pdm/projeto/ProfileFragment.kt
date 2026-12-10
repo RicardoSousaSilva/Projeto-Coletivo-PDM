@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ListenerRegistration
 import pt.ubi.pdm.projeto.ui.nav.deslizarParaMudarDeAba
+import com.google.android.material.button.MaterialButtonToggleGroup
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
@@ -38,6 +39,25 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         view.findViewById<Button>(R.id.btnLogout).setOnClickListener {
             FirebaseAuth.getInstance().signOut()
             findNavController().navigate(R.id.action_profile_to_login)
+        }
+
+        // Escolha do tema: claro, escuro ou o do sistema
+        val toggleTema = view.findViewById<MaterialButtonToggleGroup>(R.id.toggleTema)
+        toggleTema.check(
+            when (Tema.guardado(requireContext())) {
+                Tema.CLARO -> R.id.btnTemaClaro
+                Tema.ESCURO -> R.id.btnTemaEscuro
+                else -> R.id.btnTemaSistema
+            }
+        )
+        toggleTema.addOnButtonCheckedListener { _, id, marcado ->
+            if (!marcado) return@addOnButtonCheckedListener
+            val modo = when (id) {
+                R.id.btnTemaClaro -> Tema.CLARO
+                R.id.btnTemaEscuro -> Tema.ESCURO
+                else -> Tema.SISTEMA
+            }
+            if (modo != Tema.guardado(requireContext())) Tema.escolher(requireContext(), modo)
         }
     }
 

@@ -1,0 +1,5 @@
+<!-- tab_fundo.xml -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="@color/verde" />
+    <item android:color="@android:color/transparent" />
+</selector>

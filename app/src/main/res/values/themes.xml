@@ -1,9 +1,46 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.Projeto" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/verde</item>
+        <item name="colorOnPrimary">@color/sobre_verde</item>
+        <item name="colorPrimaryContainer">@color/verde_claro</item>
+        <item name="colorOnPrimaryContainer">@color/verde</item>
+        <item name="colorSecondary">@color/verde</item>
+        <item name="colorSecondaryContainer">@color/verde_claro</item>
+        <item name="colorOnSecondaryContainer">@color/verde</item>
+        <item name="colorSurface">@color/fundo</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorOnBackground">@color/texto</item>
+        <item name="colorSurfaceVariant">@color/cinza_campo</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="materialButtonStyle">@style/Widget.Projeto.Button</item>
+        <item name="textInputStyle">@style/Widget.Projeto.Campo</item>
     </style>
 
     <style name="Theme.Projeto" parent="Base.Theme.Projeto" />
+
+    <style name="ShapeAppearance.Projeto.Retangulo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="Widget.Projeto.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.Projeto.Retangulo</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <style name="Widget.Projeto.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.Projeto.Retangulo</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="strokeColor">@color/verde</item>
+    </style>
+
+    <style name="Widget.Projeto.Campo" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/cinza_campo</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+    </style>
 </resources>

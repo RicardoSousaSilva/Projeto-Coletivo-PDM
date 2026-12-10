@@ -18,6 +18,8 @@ import com.google.firebase.firestore.ListenerRegistration
 import pt.ubi.pdm.projeto.R
 import pt.ubi.pdm.projeto.data.Lobby
 import pt.ubi.pdm.projeto.data.LobbyRepository
+import android.view.ViewGroup
+import com.google.android.material.progressindicator.CircularProgressIndicator
 
 // Um só ecrã para o lobby, com vários estados:
 //  - não és membro e está aberto -> "Entrar"
@@ -38,7 +40,8 @@ class LobbyFragment : Fragment(R.layout.fragment_lobby) {
     private var aFechar = false             // já pedi para fechar por tempo
     private var jaFoiParaPagamento = false
 
-    private val cacheMembros = mutableMapOf<String, String>()
+    private val cacheMembros = mutableMapOf<String, Pair<String, String>>()   // nome, nota
+    private var totalAberto = 1L   // maior tempo visto, serve para o anel
     private val aCarregar = mutableSetOf<String>()
 
     // Atualiza os temporizadores duas vezes por segundo
@@ -133,22 +136,34 @@ class LobbyFragment : Fragment(R.layout.fragment_lobby) {
     private fun desenharMembros(v: View, l: Lobby) {
         val cont = v.findViewById<LinearLayout>(R.id.listaMembros)
         cont.removeAllViews()
+        val ctx = requireContext()
+        val dp = resources.displayMetrics.density
         for (m in l.membros) {
-            val tv = TextView(requireContext()).apply {
-                textSize = 16f
-                setPadding(0, 8, 0, 8)
-                text = (cacheMembros[m] ?: "A carregar…") + if (m == uid) " (tu)" else ""
+            val dados = cacheMembros[m]
+            val linha = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setBackgroundResource(R.drawable.bg_campo)
+                val p = (14 * dp).toInt()
+                setPadding(p, p, p, p)
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = (8 * dp).toInt() }
             }
-            cont.addView(tv)
+            val nome = TextView(ctx).apply {
+                text = (dados?.first ?: "A carregar…") + if (m == uid) " (tu)" else ""
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            val nota = TextView(ctx).apply { text = dados?.second ?: "" }
+            linha.addView(nome); linha.addView(nota); cont.addView(linha)
 
             // Nome e nota média de cada membro, lidos uma só vez
-            if (m !in cacheMembros && aCarregar.add(m)) {
+            if (dados == null && aCarregar.add(m)) {
                 FirebaseFirestore.getInstance().collection("users").document(m).get()
                     .addOnSuccessListener { doc ->
-                        val nome = doc.getString("nome") ?: "Utilizador"
-                        val nota = doc.getDouble("notaMedia") ?: 0.0
                         val n = doc.getLong("numAvaliacoes") ?: 0L
-                        cacheMembros[m] = if (n == 0L) nome else "%s — ★ %.1f".format(nome, nota)
+                        val media = doc.getDouble("notaMedia") ?: 0.0
+                        cacheMembros[m] = (doc.getString("nome") ?: "Utilizador") to
+                                (if (n == 0L) "sem nota" else "★ %.1f".format(media))
                         if (isAdded) desenhar()
                     }
                     .addOnFailureListener { aCarregar.remove(m) }
@@ -156,24 +171,25 @@ class LobbyFragment : Fragment(R.layout.fragment_lobby) {
         }
     }
 
-    // ---------- Temporizadores ----------
-
     private fun atualizarTempo() {
         val v = view ?: return
         val l = lobby ?: return
         val txtTempo = v.findViewById<TextView>(R.id.txtTempo)
         val txtEstado = v.findViewById<TextView>(R.id.txtEstado)
+        val anel = v.findViewById<CircularProgressIndicator>(R.id.anel)
         val agora = System.currentTimeMillis()
         val membro = uid != null && uid in l.membros
 
         when (l.estado) {
             "aberto" -> {
                 val resta = ((l.fechaEm?.toDate()?.time ?: agora) - agora) / 1000
+                if (resta > totalAberto) totalAberto = resta
+                anel.setProgressCompat((maxOf(resta, 0L) * 1000 / totalAberto).toInt(), false)
                 if (resta > 0) {
-                    txtTempo.text = "Fecha em ${formatar(resta)}"
+                    txtTempo.text = formatar(resta)
                 } else {
-                    txtTempo.text = "A fechar…"
-                    // Só um pedido: se falhar, não repete para não gastar leituras
+                    txtTempo.text = "0:00"
+                    // Só um pedido: se falhar, não repete
                     if (!aFechar && membro) {
                         aFechar = true
                         repo.fecharSeTerminou(l.id) { erro ->
@@ -185,11 +201,17 @@ class LobbyFragment : Fragment(R.layout.fragment_lobby) {
                 }
             }
             "fechado" -> {
-                if (!membro) { txtTempo.text = ""; return }
+                if (!membro) {
+                    txtTempo.text = ""
+                    anel.setProgressCompat(0, false)
+                    return
+                }
                 val resta = ((l.cancelaAte?.toDate()?.time ?: agora) - agora) / 1000
                 if (resta > 0) {
-                    txtTempo.text = "Pagamento em ${resta + 1} s"
-                    txtEstado.text = "Lobby fechado. Ainda podes cancelar."
+                    txtTempo.text = "${resta + 1} s"
+                    txtEstado.text = "Lobby fechado. Tempo para cancelar"
+                    anel.setProgressCompat(
+                        ((resta + 1) * 1000 / l.janelaCancelS).toInt().coerceIn(0, 1000), false)
                 } else {
                     irParaPagamento(l)
                 }
