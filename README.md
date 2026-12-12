@@ -4,7 +4,7 @@ Aplicação Android desenvolvida no âmbito da unidade curricular **Programaçã
 
 - **Grupo n.º:** 22
 - **Elementos:** Ricardo Jorge Sousa Silva, nº 53721
-                 Tiago Gonçalves Cabralm nº53719
+- Tiago Gonçalves Cabral, nº53719
 - **Versão:** [tag/commit A PREENCHER] (versão de trabalho)
 - **Relatório:** [link ou caminho para o relatório no repositório, A PREENCHER]
 
