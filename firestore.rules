@@ -1,0 +1,110 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    // Tem o CC verificado? (campo users/{uid}.ccVerificado)
+    function verificado() {
+      return logado()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid))
+             .data.get('ccVerificado', false) == true;
+    }
+
+    // Perfis
+    match /users/{uid} {
+      allow read: if logado();
+
+      // O registo cria o perfil com nota 0 e o CC por verificar
+      allow create: if logado() && request.auth.uid == uid
+        && request.resource.data.notaMedia == 0
+        && request.resource.data.numAvaliacoes == 0
+        && request.resource.data.get('ccVerificado', false) == false;
+
+      allow update: if logado() && (
+        // O próprio pode mudar o nome, a foto, etc., mas não a nota.
+        // O nome tem de ter entre 1 e 40 caracteres.
+        // ccVerificado só passa a true se as duas fotos do CC forem guardadas
+        // no mesmo pedido (existsAfter vê o estado depois da escrita).
+        (request.auth.uid == uid
+          && request.resource.data.notaMedia == resource.data.notaMedia
+          && request.resource.data.numAvaliacoes == resource.data.numAvaliacoes
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() >= 1
+          && request.resource.data.nome.size() <= 40
+          && (
+            request.resource.data.get('ccVerificado', false) == resource.data.get('ccVerificado', false)
+            || (request.resource.data.get('ccVerificado', false) == true
+                && existsAfter(/databases/$(database)/documents/users/$(uid)/documentos/cc_frente)
+                && existsAfter(/databases/$(database)/documents/users/$(uid)/documentos/cc_verso))
+          ))
+        ||
+        // Outro utilizador só pode mexer na nota, e só em +1 avaliação
+        (request.auth.uid != uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['notaMedia', 'numAvaliacoes'])
+          && request.resource.data.numAvaliacoes == resource.data.numAvaliacoes + 1
+          && request.resource.data.notaMedia >= 0
+          && request.resource.data.notaMedia <= 5)
+      );
+
+      // Fotos do CC: só o próprio as vê e as guarda. Ninguém as apaga nem altera depois.
+      match /documentos/{docId} {
+        allow read: if logado() && request.auth.uid == uid;
+        allow create: if logado() && request.auth.uid == uid
+          && docId in ['cc_frente', 'cc_verso']
+          && request.resource.data.imagem is string
+          && request.resource.data.imagem.size() <= 600000;
+        allow update, delete: if false;
+      }
+    }
+
+    // Lobbies (pessoa B). Qualquer sessão iniciada pode LER (registo de viagens, detalhes);
+    // só quem tem o CC verificado pode criar, entrar, pagar ou avaliar.
+    match /lobbies/{lobbyId} {
+      allow read: if logado();
+
+      // Só se cria um lobby em nome próprio
+      allow create: if verificado()
+        && request.resource.data.criadorUid == request.auth.uid;
+
+      // Entrar/sair: só se mexe em membros e estado. O criador pode editar tudo.
+      allow update: if verificado() && (
+        resource.data.criadorUid == request.auth.uid
+        || request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['membros', 'estado', 'cancelaAte'])
+      );
+
+      allow delete: if verificado() && resource.data.criadorUid == request.auth.uid;
+
+      // Avaliações: só membros do lobby, só uma vez por pessoa, nota de 1 a 5
+      match /avaliacoes/{avalId} {
+        allow read: if logado();
+        allow create: if verificado()
+          && request.resource.data.avaliadorUid == request.auth.uid
+          && request.resource.data.avaliadoUid != request.auth.uid
+          && avalId == request.auth.uid + '_' + request.resource.data.avaliadoUid
+          && request.resource.data.nota is int
+          && request.resource.data.nota >= 1
+          && request.resource.data.nota <= 5
+          && request.auth.uid in
+               get(/databases/$(database)/documents/lobbies/$(lobbyId)).data.membros;
+        allow update, delete: if false;
+      }
+
+      // Pagamentos: cada um só vê e cria o seu. O método tem de ser um dos suportados.
+      match /pagamentos/{uid} {
+        allow read: if logado() && request.auth.uid == uid;
+        allow create: if verificado() && request.auth.uid == uid
+          && request.resource.data.metodo in ['mbway', 'cartao', 'paypal']
+          && request.auth.uid in
+               get(/databases/$(database)/documents/lobbies/$(lobbyId)).data.membros;
+        allow update, delete: if false;
+      }
+    }
+
+    // Tudo o resto fica bloqueado (incluindo a coleção "teste")
+  }
+}

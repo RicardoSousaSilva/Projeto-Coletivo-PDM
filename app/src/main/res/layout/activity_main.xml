@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:defaultNavHost="true" />
+
+    <!-- Só aparece nos ecrãs que são abas (ver MainActivity) -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/barraAbas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:visibility="gone"
+        app:itemPaddingBottom="6dp"
+        app:itemPaddingTop="6dp"
+        app:menu="@menu/menu_abas" />
+</LinearLayout>

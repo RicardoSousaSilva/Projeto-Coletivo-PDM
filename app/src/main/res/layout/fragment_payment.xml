@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Pagamento da viagem" android:textSize="26sp" android:textStyle="bold" />
+
+        <TextView android:id="@+id/txtDestino" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:background="@drawable/bg_campo" android:padding="14dp" />
+        <TextView android:id="@+id/txtTotal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:background="@drawable/bg_campo" android:padding="14dp" />
+        <TextView android:id="@+id/txtMembros" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:background="@drawable/bg_campo" android:padding="14dp" />
+
+        <TextView android:id="@+id/txtPorPessoa" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:textColor="@color/verde" android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <!-- Método de pagamento -->
+        <LinearLayout android:id="@+id/blocoMetodo" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:text="Método de pagamento"
+                android:textStyle="bold" />
+
+            <RadioGroup android:id="@+id/rgMetodo" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:orientation="vertical">
+                <RadioButton android:id="@+id/rbMbway" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:checked="true"
+                    android:text="MB WAY" />
+                <RadioButton android:id="@+id/rbCartao" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Cartão de crédito / débito" />
+                <RadioButton android:id="@+id/rbPaypal" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="PayPal" />
+            </RadioGroup>
+
+            <!-- MB WAY -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilMbway" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:hint="Telemóvel (9 dígitos)">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMbway" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="phone"
+                    android:maxLength="11" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Cartão -->
+            <LinearLayout android:id="@+id/blocoCartao" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:orientation="vertical" android:visibility="gone">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCartaoNumero" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:hint="Número do cartão">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCartaoNumero" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="number"
+                        android:maxLength="23" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilCartaoValidade" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_marginEnd="6dp"
+                        android:layout_weight="1" android:hint="Validade (MM/AA)">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etCartaoValidade" android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:digits="0123456789/" android:inputType="text"
+                            android:maxLength="5" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilCartaoCvv" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_marginStart="6dp"
+                        android:layout_weight="1" android:hint="CVV">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etCartaoCvv" android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberPassword" android:maxLength="4" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- PayPal -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPaypal" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:hint="E-mail do PayPal" android:visibility="gone">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPaypal" android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textSize="12sp"
+                android:text="Pagamento simulado: nenhum dado do cartão é guardado." />
+        </LinearLayout>
+
+        <!-- Quando já pagou -->
+        <TextView android:id="@+id/txtMetodoUsado" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:background="@drawable/bg_campo" android:padding="14dp"
+            android:visibility="gone" />
+
+        <Button android:id="@+id/btnPagar" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:enabled="false" android:text="Pagar" />
+
+        <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+</ScrollView>

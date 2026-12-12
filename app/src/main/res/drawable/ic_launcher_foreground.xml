@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone da app: carro com marcador de localização, a branco. Fica dentro da zona segura
+     (66 dp centrais) do ícone adaptativo. Os buracos (janelas, rodas, marcador) são
+     transparentes, por isso também serve de ícone monocromático. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateY="8">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M26,64 L26,55 Q26,50 31,50 L36,50 L42,40 Q43,38 46,38 L62,38 Q65,38 66,40 L72,50 L77,50 Q82,50 82,55 L82,64 Q82,68 78,68 L30,68 Q26,68 26,64 Z M43,41.5 L38.5,48 L45,48 L45,41.5 Z M49,41.5 L49,48 L64,48 L60,41.5 Z M30.8,69 a7.2,7.2 0 1,1 14.4,0 a7.2,7.2 0 1,1 -14.4,0 Z M35,69 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 Z M62.8,69 a7.2,7.2 0 1,1 14.4,0 a7.2,7.2 0 1,1 -14.4,0 Z M67,69 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 Z" />
+    </group>
+    <group android:translateY="2">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,19 A8,8 0 0,1 62,27 C62,33 54,40 54,40 C54,40 46,33 46,27 A8,8 0 0,1 54,19 Z M54,24 a3,3 0 1,0 0,6 a3,3 0 1,0 0,-6 Z" />
+    </group>
+</vector>
