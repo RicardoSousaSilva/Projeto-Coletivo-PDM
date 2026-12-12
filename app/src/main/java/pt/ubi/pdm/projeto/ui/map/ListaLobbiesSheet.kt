@@ -57,6 +57,7 @@ class ListaLobbiesSheet : BottomSheetDialogFragment() {
         // A lista depende do destino e dos lobbies: refaz-se sempre que um deles muda
         viewModel.destino.observe(viewLifecycleOwner) { atualizar(view) }
         viewModel.lobbies.observe(viewLifecycleOwner) { atualizar(view) }
+        viewModel.posicao.observe(viewLifecycleOwner) { atualizar(view) }
     }
 
     private fun atualizar(raiz: View) {
@@ -64,7 +65,7 @@ class ListaLobbiesSheet : BottomSheetDialogFragment() {
         raiz.findViewById<TextView>(R.id.tvTituloLista).text = "Lobbies para ${destino?.nome ?: ""}"
 
         val lobbies = viewModel.lobbiesDoDestino()
-        adaptador.atualizar(lobbies)
+        adaptador.atualizar(lobbies) { viewModel.distanciaRecolha(it) }
         raiz.findViewById<View>(R.id.tvVazio).visibility =
             if (lobbies.isEmpty()) View.VISIBLE else View.GONE
     }
