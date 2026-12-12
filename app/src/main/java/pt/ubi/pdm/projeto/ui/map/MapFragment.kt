@@ -92,6 +92,7 @@ class MapFragment : Fragment() {
         }
 
         observarDados()
+        atualizarPosicaoUtilizador()
 
         // Se já havia um destino pesquisado, não saltar para a localização do utilizador
         if (viewModel.destino.value == null) centrarNaLocalizacao()
@@ -193,7 +194,18 @@ class MapFragment : Fragment() {
             .addOnFailureListener { mostrarMensagem("Não foi possível obter a localização.") }
     }
 
+    // Guarda a posição do utilizador (sem mexer no mapa) para ordenar a lista de lobbies
+    // pela recolha mais próxima. Usa a última posição conhecida.
+    @SuppressLint("MissingPermission")
+    private fun atualizarPosicaoUtilizador() {
+        if (!temPermissao()) return
+        fused.lastLocation.addOnSuccessListener { l ->
+            if (l != null && _binding != null) viewModel.definirPosicao(l.latitude, l.longitude)
+        }
+    }
+
     private fun irPara(loc: Location) {
+        viewModel.definirPosicao(loc.latitude, loc.longitude)
         val b = _binding ?: return   // o ecrã pode já ter fechado quando a resposta chega
         b.map.controller.setZoom(15.0)
         b.map.controller.animateTo(GeoPoint(loc.latitude, loc.longitude))
@@ -211,6 +223,7 @@ class MapFragment : Fragment() {
 
         viewModel.destino.observe(viewLifecycleOwner) { local ->
             if (local != null) {
+                atualizarPosicaoUtilizador()   // posição fresca para ordenar a lista
                 mostrarDestino(local)
                 preencherCampo(local.nome)
             }
