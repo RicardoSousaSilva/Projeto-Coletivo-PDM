@@ -14,9 +14,11 @@ class LobbyAdapter(private val aoClicar: (Lobby) -> Unit) :
     RecyclerView.Adapter<LobbyAdapter.LinhaViewHolder>() {
 
     private var lista: List<Lobby> = emptyList()
+    private var distancia: (Lobby) -> Float? = { null }   // metros do utilizador à recolha
 
-    fun atualizar(nova: List<Lobby>) {
+    fun atualizar(nova: List<Lobby>, distanciaRecolha: (Lobby) -> Float? = { null }) {
         lista = nova
+        distancia = distanciaRecolha
         notifyDataSetChanged()
     }
 
@@ -36,10 +38,17 @@ class LobbyAdapter(private val aoClicar: (Lobby) -> Unit) :
         val lobby = lista[position]
         val origem = if (lobby.recolhaNome.isNotEmpty()) "${lobby.recolhaNome} → " else "→ "
         holder.titulo.text = origem + lobby.destino
-        holder.detalhe.text = "${lobby.membros.size}/${lobby.lotacao} lugares ocupados"
+        val lugares = "${lobby.membros.size}/${lobby.lotacao} lugares ocupados"
+        val metros = distancia(lobby)
+        holder.detalhe.text =
+            if (metros == null) lugares else "$lugares · recolha a ${formatarDistancia(metros)}"
         holder.preco.text = String.format(
             Locale.forLanguageTag("pt-PT"), "%.2f €", lobby.precoAgora()
         )
         holder.itemView.setOnClickListener { aoClicar(lobby) }
     }
+
+    private fun formatarDistancia(m: Float): String =
+        if (m < 1000f) String.format(Locale.forLanguageTag("pt-PT"), "%d m", (m / 10).toInt() * 10)
+        else String.format(Locale.forLanguageTag("pt-PT"), "%.1f km", m / 1000)
 }
