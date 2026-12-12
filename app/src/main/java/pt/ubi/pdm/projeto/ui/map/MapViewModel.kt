@@ -26,6 +26,14 @@ class MapViewModel : ViewModel() {
     private val _lobbies = MutableLiveData<List<Lobby>>(emptyList())
     val lobbies: LiveData<List<Lobby>> = _lobbies
 
+    // Onde o utilizador está (lat, lng). Null enquanto não se souber (sem permissão, por exemplo).
+    private val _posicao = MutableLiveData<Pair<Double, Double>?>()
+    val posicao: LiveData<Pair<Double, Double>?> = _posicao
+
+    fun definirPosicao(lat: Double, lng: Double) {
+        if (_posicao.value != lat to lng) _posicao.value = lat to lng
+    }
+
     private val _destino = MutableLiveData<LocalPesquisado?>()
     val destino: LiveData<LocalPesquisado?> = _destino
 
@@ -53,18 +61,28 @@ class MapViewModel : ViewModel() {
         )
     }
 
-    // Lobbies com destino a menos de RAIO_METROS do destino escolhido,
-    // do mais perto para o mais longe.
+    // Distância em metros entre o utilizador e o ponto de recolha do lobby (null se não
+    // se souber onde o utilizador está)
+    fun distanciaRecolha(lobby: Lobby): Float? {
+        val (lat, lng) = _posicao.value ?: return null
+        val r = FloatArray(1)
+        Location.distanceBetween(lat, lng, lobby.recolhaLat, lobby.recolhaLng, r)
+        return r[0]
+    }
+
+    // Lobbies com destino a menos de RAIO_METROS do destino escolhido, ordenados pelo
+    // ponto de recolha mais perto do utilizador (ex.: em Viseu, Mangualde antes de Faro).
+    // Sem localização do utilizador, ordena pela proximidade do destino.
     fun lobbiesDoDestino(): List<Lobby> {
         val d = _destino.value ?: return emptyList()
-        val resultado = FloatArray(1)
+        val r = FloatArray(1)
         return _lobbies.value.orEmpty()
             .map { lobby ->
-                Location.distanceBetween(d.lat, d.lng, lobby.destinoLat, lobby.destinoLng, resultado)
-                lobby to resultado[0]
+                Location.distanceBetween(d.lat, d.lng, lobby.destinoLat, lobby.destinoLng, r)
+                Triple(lobby, r[0], distanciaRecolha(lobby))
             }
             .filter { it.second <= RAIO_METROS }
-            .sortedBy { it.second }
+            .sortedWith(compareBy({ it.third ?: Float.MAX_VALUE }, { it.second }))
             .map { it.first }
     }
 
