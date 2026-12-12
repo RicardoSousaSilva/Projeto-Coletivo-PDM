@@ -93,3 +93,21 @@ fun View.deslizarParaMudarDeAba(
 
     setOnTouchListener { _, evento -> detector.onTouchEvent(evento) && consumir }
 }
+
+// Para ecrãs que não são abas (ex.: detalhe de uma viagem): deslizar da esquerda para a direita
+// volta ao ecrã anterior. Devolve um listener que nunca consome o toque, por isso pode
+// pôr-se em vários views (a raiz e as linhas clicáveis) sem estragar cliques nem scroll.
+@SuppressLint("ClickableViewAccessibility")
+fun View.deslizarParaVoltar(navController: NavController) {
+    val distanciaMinima = 80 * resources.displayMetrics.density   // 80 dp
+    val detector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+            if (e1 == null) return false
+            val dx = e2.x - e1.x
+            val dy = e2.y - e1.y
+            if (dx > distanciaMinima && dx > abs(dy) * 2) navController.popBackStack()
+            return false
+        }
+    })
+    setOnTouchListener { _, evento -> detector.onTouchEvent(evento); false }
+}
