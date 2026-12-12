@@ -3,10 +3,9 @@
 Aplicação Android desenvolvida no âmbito da unidade curricular **Programação de Dispositivos Móveis** (Faculdade de Engenharia, Departamento de Informática).
 
 - **Grupo n.º:** 22
-- **Elementos:** Ricardo Jorge Sousa Silva, nº 53721
-- Tiago Gonçalves Cabral, nº53719
-- **Versão:** [tag/commit A PREENCHER] (versão de trabalho)
-- **Relatório:** [link ou caminho para o relatório no repositório, A PREENCHER]
+- **Elementos:** Ricardo Jorge Sousa Silva (n.º 53721) e Tiago Gonçalves Cabral (n.º 53719)
+- **Versão entregue:** `v1.0` (tag do Git; no `app/build.gradle.kts` é `versionName = "1.0"`)
+- **Relatório:** [`docs/Relatorio_Mini-Projeto_Partilha_Viagens_TVDE.pdf`](docs/Relatorio_Mini-Projeto_Partilha_Viagens_TVDE.pdf)
 
 ## O que faz
 
@@ -50,33 +49,45 @@ firestore.rules                # regras de segurança do Firestore
 app/google-services.json.example
 ```
 
-## Configuração (importante)
+## Instalação e execução
 
-Por segurança, o ficheiro **`app/google-services.json` não está neste repositório**. Contém os identificadores do projeto Firebase usado pelo grupo e é entregue em separado, por canal reservado. Há três formas de executar a aplicação:
+Por segurança, o ficheiro **`app/google-services.json` não está neste repositório**. Contém os identificadores do projeto Firebase usado pelo grupo e foi entregue em separado, por canal reservado. Há duas formas de ter a aplicação a funcionar (A e B) e uma terceira, para quem prefira usar o seu próprio Firebase (C).
 
-### Opção A: instalar o APK (mais simples)
+### Opção A: instalar o APK (a mais simples)
 
-O APK pré-compilado foi entregue por canal reservado (ou está nas *Releases* deste repositório, se o acesso o permitir). Basta instalá-lo num dispositivo ou emulador com Android 10 ou superior:
+O APK (`app-debug.apk`) foi entregue por canal reservado e, se o acesso o permitir, está também nas *Releases* deste repositório. Não é preciso Android Studio nem o `google-services.json`: a configuração já vai dentro do APK.
 
+**Num telemóvel Android (10 ou superior)**
+1. Copiar o `app-debug.apk` para o telemóvel (cabo USB, email, Drive ou o próprio navegador).
+2. Abrir o ficheiro no telemóvel (por exemplo, na app *Ficheiros*).
+3. Se o Android pedir, permitir a instalação de apps desta origem (*Definições → Instalar apps desconhecidas*, para a app que abriu o ficheiro).
+4. Carregar em **Instalar**. Se o Google Play Protect avisar que a app não foi verificada, escolher *Instalar mesmo assim*.
+5. Abrir a app **Projeto** e permitir a localização quando for pedida (a app também funciona sem ela).
+
+**Num emulador do Android Studio**
+- Arrastar o `app-debug.apk` para a janela do emulador, ou, com o emulador a correr:
+  ```bash
+  adb install app-debug.apk
+  ```
+- Para o login com Google, o emulador tem de ter uma imagem **com Google Play** e uma conta Google iniciada. O login com e-mail funciona sempre.
+
+### Opção B: compilar a partir do ZIP do GitHub
+
+1. No GitHub, abrir o repositório, carregar em **Code → Download ZIP** e extrair o ficheiro (resulta numa pasta como `Projeto-Coletivo-PDM-master`).
+2. Instalar o **Android Studio** (versão recente). Ele traz o JDK necessário (17 ou superior).
+3. Copiar o `google-services.json` recebido para a pasta **`app/`** (fica em `app/google-services.json`, ao lado do `build.gradle.kts` da app).
+4. No Android Studio: **File → Open** e escolher a pasta extraída. Esperar que o *Gradle Sync* termine (precisa de internet para descarregar o Gradle 9.5.0 e as dependências). Se o Android Studio pedir para instalar o **Android SDK 37**, aceitar.
+5. Escolher um telemóvel ligado por USB (com a depuração USB ativa) ou um emulador (API 29 ou superior) e carregar em **Run ▶**.
+
+Na linha de comandos, em alternativa (na pasta extraída):
 ```bash
-adb install app-debug.apk
+./gradlew assembleDebug        # Windows: gradlew.bat assembleDebug
 ```
+O APK fica em `app/build/outputs/apk/debug/app-debug.apk` e instala-se como na opção A.
 
-O login com e-mail funciona em qualquer dispositivo. O **login com Google** funciona com o APK entregue, porque foi assinado com a chave registada no Firebase.
+Se faltar o `google-services.json`, a compilação falha com *"File google-services.json is missing"*: basta copiá-lo para `app/` e voltar a compilar.
 
-### Opção B: compilar com o `google-services.json` fornecido
-
-1. Clonar o repositório e abrir a pasta no Android Studio (versão recente, com JDK 17 ou superior).
-2. Copiar o `google-services.json` recebido para `app/google-services.json`.
-3. Executar **Run ▶** ou, na linha de comandos:
-   ```bash
-   ./gradlew assembleDebug      # Windows: gradlew.bat assembleDebug
-   ```
-   O APK fica em `app/build/outputs/apk/debug/app-debug.apk`.
-
-Sem o ficheiro, a compilação falha com a mensagem *"File google-services.json is missing"*.
-
-> O login com Google só funciona em compilações assinadas com uma chave cuja impressão digital SHA-1 esteja registada no Firebase. Numa compilação feita noutra máquina (chave de *debug* diferente), o botão Google falha, mas o registo e login por e-mail funcionam. Para ativar o Google, enviar ao grupo o SHA-1 obtido com `./gradlew signingReport`.
+> **Login com Google:** só funciona em compilações assinadas com uma chave cuja impressão digital SHA-1 esteja registada no Firebase. No APK entregue funciona. Numa compilação feita noutra máquina (chave de *debug* diferente) o botão Google falha, mas o registo e o login por e-mail funcionam. Para ativar o Google nessa máquina, enviar ao grupo o SHA-1 obtido com `./gradlew signingReport`.
 
 ### Opção C: usar um projeto Firebase próprio
 
@@ -117,7 +128,7 @@ Limitações conhecidas: como a lógica de entrar/sair corre no cliente, qualque
 
 **Teste a solo.** Em `LobbyRepository.kt`, alterar `MIN_MEMBROS` de 2 para 1 para um lobby com apenas o criador fechar ao fim do tempo (escolher 1 minuto). Voltar a 2 no final.
 
-**Testes automáticos** (nesta versão só existem os de exemplo):
+**Testes automáticos**:
 ```bash
 ./gradlew test                    # testes unitários
 ./gradlew connectedAndroidTest    # testes instrumentados (requer dispositivo/emulador)
