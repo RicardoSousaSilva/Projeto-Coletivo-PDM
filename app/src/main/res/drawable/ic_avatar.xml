@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Fundo circular -->
+    <path
+        android:fillColor="@color/cinza_campo"
+        android:pathData="M0,48a48,48 0,1,0 96,0a48,48 0,1,0 -96,0z" />
+
+    <!-- Ombros: cortados pelo círculo -->
+    <group>
+        <clip-path android:pathData="M0,48a48,48 0,1,0 96,0a48,48 0,1,0 -96,0z" />
+        <path
+            android:fillAlpha="0.45"
+            android:fillColor="@color/texto"
+            android:pathData="M10,100L10,84C10,66 28,58 48,58C68,58 86,66 86,84L86,100z" />
+    </group>
+
+    <!-- Cabeça -->
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="@color/texto"
+        android:pathData="M31,38a17,17 0,1,0 34,0a17,17 0,1,0 -34,0z" />
+</vector>

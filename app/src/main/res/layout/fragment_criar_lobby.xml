@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Criar lobby" android:textSize="28sp" android:textStyle="bold" />
+
+        <TextView android:id="@+id/txtDestino" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:textSize="18sp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:hint="Ponto de recolha (opcional)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etRecolha" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="Fecha ao fim de:" />
+        <RadioGroup android:id="@+id/rgTempo" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbT1" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="1 min" />
+            <RadioButton android:id="@+id/rbT2" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="2 min" />
+            <RadioButton android:id="@+id/rbT5" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:checked="true" android:text="5 min" />
+            <RadioButton android:id="@+id/rbT10" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="10 min" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="Janela para cancelar depois de fechar:" />
+        <RadioGroup android:id="@+id/rgJanela" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbJ5" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="5 s" />
+            <RadioButton android:id="@+id/rbJ10" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:checked="true" android:text="10 s" />
+            <RadioButton android:id="@+id/rbJ15" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="15 s" />
+        </RadioGroup>
+
+        <TextView android:id="@+id/txtPreco" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:textSize="20sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Preço simulado, dividido pelos participantes." android:textSize="13sp" />
+
+        <Button android:id="@+id/btnCriar" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:enabled="false" android:text="Criar lobby" />
+
+        <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
