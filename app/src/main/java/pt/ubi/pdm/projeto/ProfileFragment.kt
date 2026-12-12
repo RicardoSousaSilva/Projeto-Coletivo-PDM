@@ -23,12 +23,15 @@ import pt.ubi.pdm.projeto.data.LobbyRepository
 import pt.ubi.pdm.projeto.ui.nav.deslizarParaMudarDeAba
 import pt.ubi.pdm.projeto.ui.perfil.Avatar
 import pt.ubi.pdm.projeto.ui.perfil.ViagemAdapter
+import androidx.core.os.bundleOf
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
     private val repo = UserRepository()
     private val lobbyRepo = LobbyRepository()
-    private val adaptador = ViagemAdapter()
+    private val adaptador = ViagemAdapter { viagem ->
+        findNavController().navigate(R.id.viagemFragment, bundleOf("lobbyId" to viagem.lobby.id))
+    }
     private var listener: ListenerRegistration? = null
     private var ultimaFoto: String? = null   // para só redesenhar a imagem quando ela muda
 

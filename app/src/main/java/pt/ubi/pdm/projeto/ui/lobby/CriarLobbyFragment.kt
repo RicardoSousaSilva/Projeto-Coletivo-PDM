@@ -24,6 +24,8 @@ import com.google.firebase.auth.FirebaseAuth
 import pt.ubi.pdm.projeto.R
 import pt.ubi.pdm.projeto.data.Lobby
 import pt.ubi.pdm.projeto.data.LobbyRepository
+import android.location.LocationManager
+import androidx.core.location.LocationManagerCompat
 
 class CriarLobbyFragment : Fragment(R.layout.fragment_criar_lobby) {
 
@@ -120,26 +122,40 @@ class CriarLobbyFragment : Fragment(R.layout.fragment_criar_lobby) {
 
     @SuppressLint("MissingPermission")
     private fun obterRecolha(view: View, aoObter: (Double, Double) -> Unit) {
-        fun alternativa() {
+        val ctx = requireContext()
+        val txtPreco = view.findViewById<TextView>(R.id.txtPreco)
+
+        // Sem localização não se cria o lobby: a recolha tem de ser verdadeira
+        fun semLocalizacao(motivo: String) {
             if (!isAdded) return
-            Snackbar.make(view, "Sem localização. A usar a Covilhã como recolha.",
-                Snackbar.LENGTH_LONG).show()
-            aoObter(40.2806, -7.5031)
+            txtPreco.text = motivo
+            Snackbar.make(view, motivo, Snackbar.LENGTH_INDEFINITE)
+                .setAction("Tentar de novo") { obterRecolha(view, aoObter) }
+                .show()
         }
 
-        val ctx = requireContext()
         val temPermissao =
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) ==
                     PackageManager.PERMISSION_GRANTED ||
                     ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) ==
                     PackageManager.PERMISSION_GRANTED
-        if (!temPermissao) { alternativa(); return }
+        if (!temPermissao) {
+            semLocalizacao("Sem permissão de localização. Permite-a nas definições da app.")
+            return
+        }
+        val gerente = ctx.getSystemService(LocationManager::class.java)
+        if (!LocationManagerCompat.isLocationEnabled(gerente)) {
+            semLocalizacao("Liga a localização (GPS) para criar o lobby.")
+            return
+        }
 
+        txtPreco.text = "A obter a tua localização…"
         fused.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
             .addOnSuccessListener { l ->
                 if (!isAdded) return@addOnSuccessListener
-                if (l != null) aoObter(l.latitude, l.longitude) else alternativa()
+                if (l != null) aoObter(l.latitude, l.longitude)
+                else semLocalizacao("Não foi possível obter a tua localização.")
             }
-            .addOnFailureListener { alternativa() }
+            .addOnFailureListener { semLocalizacao("Não foi possível obter a tua localização.") }
     }
 }

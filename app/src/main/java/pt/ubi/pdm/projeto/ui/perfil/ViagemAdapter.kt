@@ -11,7 +11,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 // Lista das viagens feitas (lobbies pagos). A lista é pequena: notifyDataSetChanged() basta.
-class ViagemAdapter : RecyclerView.Adapter<ViagemAdapter.LinhaViewHolder>() {
+class ViagemAdapter(private val aoClicar: (Viagem) -> Unit) : RecyclerView.Adapter<ViagemAdapter.LinhaViewHolder>() {
 
     private var lista: List<Viagem> = emptyList()
     private val pt = Locale.forLanguageTag("pt-PT")
@@ -43,5 +43,6 @@ class ViagemAdapter : RecyclerView.Adapter<ViagemAdapter.LinhaViewHolder>() {
         val data = viagem.pagoEm?.toDate()?.let { formatoData.format(it) } ?: "—"
         holder.detalhe.text = "$data · ${lobby.membros.size} pessoas"
         holder.valor.text = String.format(pt, "%.2f €", viagem.valor)
+        holder.itemView.setOnClickListener { aoClicar(viagem) }
     }
 }

@@ -80,4 +80,9 @@
         android:id="@+id/lobbyFragment"
         android:name="pt.ubi.pdm.projeto.ui.lobby.LobbyFragment"
         android:label="Lobby" />
+
+    <fragment
+        android:id="@+id/viagemFragment"
+        android:name="pt.ubi.pdm.projeto.ui.perfil.ViagemFragment"
+        android:label="Viagem" />
 </navigation>

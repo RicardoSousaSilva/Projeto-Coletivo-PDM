@@ -26,16 +26,18 @@ class MainActivity : AppCompatActivity() {
 
         val raiz = findViewById<View>(R.id.raiz)
         val barra = findViewById<BottomNavigationView>(R.id.barraAbas)
+        var destinoEAba = false   // o ecrã atual é uma aba?
 
-        // Margens do ecrã: topo = barra de estado. Fundo = teclado, se estiver aberto;
-        // senão, a barra de abas trata do seu próprio espaço e, sem ela, deixa-se o da
-        // barra de navegação do sistema.
         ViewCompat.setOnApplyWindowInsetsListener(raiz) { v, insets ->
             val b = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
+            val tecladoAberto = insets.isVisible(WindowInsetsCompat.Type.ime())
             val teclado = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
-            val fundo = if (barra.visibility == View.VISIBLE) teclado else maxOf(b.bottom, teclado)
+            // Com o teclado aberto esconde a barra de abas, senão ela sobe com o teclado
+            // e tapa o campo de pesquisa e as sugestões
+            barra.visibility = if (destinoEAba && !tecladoAberto) View.VISIBLE else View.GONE
+            val fundo = if (barra.visibility == View.VISIBLE) 0 else maxOf(b.bottom, teclado)
             v.setPadding(b.left, b.top, b.right, fundo)
             insets
         }
@@ -60,12 +62,10 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        // Mostra a barra só nos ecrãs que são abas e marca a aba atual
         navController.addOnDestinationChangedListener { _, destino, _ ->
-            barra.visibility = if (destino.id in Abas.ordem) View.VISIBLE else View.GONE
+            destinoEAba = destino.id in Abas.ordem
             barra.menu.findItem(destino.id)?.isChecked = true
-            // O espaço no fundo depende de a barra estar visível: recalcula
-            ViewCompat.requestApplyInsets(raiz)
+            ViewCompat.requestApplyInsets(raiz)   // recalcula a visibilidade da barra e o espaço
         }
     }
 }

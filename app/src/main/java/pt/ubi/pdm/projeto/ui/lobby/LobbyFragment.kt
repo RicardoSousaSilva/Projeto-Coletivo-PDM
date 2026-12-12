@@ -131,7 +131,7 @@ class LobbyFragment : Fragment(R.layout.fragment_lobby) {
             }
             else -> {   // cancelado
                 v.findViewById<TextView>(R.id.txtTempo).text = ""
-                txtEstado.text = "Lobby cancelado."
+                txtEstado.text = "Lobby cancelado: ninguém entrou a tempo ou o criador saiu."
                 btn.text = "Voltar"; acao = Acao.VOLTAR
             }
         }
