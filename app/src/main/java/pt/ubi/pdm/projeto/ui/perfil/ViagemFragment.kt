@@ -13,6 +13,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import pt.ubi.pdm.projeto.R
 import pt.ubi.pdm.projeto.data.Lobby
+import pt.ubi.pdm.projeto.ui.nav.deslizarParaVoltar
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -32,6 +33,8 @@ class ViagemFragment : Fragment(R.layout.fragment_viagem) {
         view.findViewById<View>(R.id.btnVoltar).setOnClickListener {
             findNavController().popBackStack()
         }
+        // Deslizar para a direita também volta ao perfil
+        view.deslizarParaVoltar(findNavController())
         view.findViewById<TextView>(R.id.txtValor).text = "A carregar…"
 
         val ref = FirebaseFirestore.getInstance().collection("lobbies").document(lobbyId)
@@ -88,6 +91,7 @@ class ViagemFragment : Fragment(R.layout.fragment_viagem) {
                 isClickable = true
                 // Tocar abre o mini-perfil
                 setOnClickListener { MembroSheet.novo(m).show(childFragmentManager, "membro") }
+                deslizarParaVoltar(findNavController())   // as linhas clicáveis também deixam deslizar
             }
             val nome = TextView(ctx).apply {
                 text = (dados?.first ?: "A carregar…") + if (m == meuUid) " (tu)" else ""
