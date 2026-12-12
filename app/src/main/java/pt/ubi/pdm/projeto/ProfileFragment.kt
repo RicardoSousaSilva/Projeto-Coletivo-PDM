@@ -112,13 +112,16 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private fun pedirNovoNome(view: View, uid: String, nomeAtual: String) {
         val ctx = requireContext()
         val dp = resources.displayMetrics.density
-        val campo = TextInputEditText(ctx).apply {
-            setText(nomeAtual)
-            setSelection(text?.length ?: 0)
+        val til = TextInputLayout(ctx).apply { hint = "Nome" }
+        // O campo tem de nascer com o contexto do TextInputLayout e o texto só entra depois
+        // de ele lá estar, senão o rótulo "Nome" não sobe e fica por cima do texto
+        val campo = TextInputEditText(til.context).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
             filters = arrayOf(InputFilter.LengthFilter(NOME_MAX))
         }
-        val til = TextInputLayout(ctx).apply { hint = "Nome"; addView(campo) }
+        til.addView(campo)
+        campo.setText(nomeAtual)
+        campo.setSelection(campo.text?.length ?: 0)
         val contentor = FrameLayout(ctx).apply {
             val m = (24 * dp).toInt()
             setPadding(m, (8 * dp).toInt(), m, 0)
