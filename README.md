@@ -60,16 +60,16 @@ app/src/main/java/pt/ubi/pdm/projeto/
                                # mapa, lobby, perfil, verificação do CC e navegação por abas
 app/src/main/res/navigation/nav_graph.xml
 firestore.rules                # regras de segurança do Firestore
-app/google-services.json.example
+app/google-services.json       # configuração do projeto Firebase do grupo
 ```
 
 ## Instalação e execução
 
-Por segurança, o ficheiro **`app/google-services.json` não está neste repositório**. Contém os identificadores do projeto Firebase usado pelo grupo e foi entregue em separado, por canal reservado. Há duas formas de ter a aplicação a funcionar (A e B) e uma terceira, para quem prefira usar o seu próprio Firebase (C).
+O ficheiro **`app/google-services.json` está neste repositório**, para a aplicação compilar e ligar ao Firebase do grupo sem passos extra. Contém apenas os identificadores do projeto Firebase (ids do projeto e da app e a chave de API de cliente), que a documentação do Firebase indica que não são segredos: o acesso aos dados é controlado pela autenticação e pelas regras do Firestore (`firestore.rules`), não por este ficheiro. Não contém palavras-passe nem chaves privadas, e as contas de teste não estão no repositório. Há duas formas de ter a aplicação a funcionar (A e B) e uma terceira, para quem prefira usar o seu próprio Firebase (C).
 
 ### Opção A: instalar o APK (a mais simples)
 
-O APK (`app-debug.apk`) foi entregue por canal reservado e, se o acesso o permitir, está também nas *Releases* deste repositório. Não é preciso Android Studio nem o `google-services.json`: a configuração já vai dentro do APK.
+O APK (`app-debug.apk`) foi entregue por canal reservado e **não está publicado neste repositório nem nas *Releases***. Não é preciso Android Studio: a configuração do Firebase já vai dentro do APK.
 
 **Num telemóvel Android (10 ou superior)**
 1. Copiar o `app-debug.apk` para o telemóvel (cabo USB, email, Drive ou o próprio navegador).
@@ -90,7 +90,7 @@ O APK (`app-debug.apk`) foi entregue por canal reservado e, se o acesso o permit
 
 1. No GitHub, abrir o repositório, carregar em **Code → Download ZIP** e extrair o ficheiro (resulta numa pasta como `Projeto-Coletivo-PDM-master`).
 2. Instalar o **Android Studio** (versão recente). Ele traz o JDK necessário (17 ou superior).
-3. Copiar o `google-services.json` recebido para a pasta **`app/`** (fica em `app/google-services.json`, ao lado do `build.gradle.kts` da app).
+3. O `google-services.json` já vem no repositório, em `app/google-services.json` (ao lado do `build.gradle.kts` da app), por isso não é preciso copiar nada.
 4. No Android Studio: **File → Open** e escolher a pasta extraída. Esperar que o *Gradle Sync* termine (precisa de internet para descarregar o Gradle 9.5.0 e as dependências). Se o Android Studio pedir para instalar o **Android SDK 37**, aceitar.
 5. Escolher um telemóvel ligado por USB (com a depuração USB ativa) ou um emulador (API 29 ou superior) e carregar em **Run ▶**.
 
@@ -100,7 +100,7 @@ Na linha de comandos, em alternativa (na pasta extraída):
 ```
 O APK fica em `app/build/outputs/apk/debug/app-debug.apk` e instala-se como na opção A.
 
-Se faltar o `google-services.json`, a compilação falha com *"File google-services.json is missing"*: basta copiá-lo para `app/` e voltar a compilar.
+Se o `google-services.json` faltar (por exemplo, se for apagado), a compilação falha com *"File google-services.json is missing"*: basta repor o ficheiro do repositório em `app/` e voltar a compilar.
 
 > **Login com Google:** só funciona em compilações assinadas com uma chave cuja impressão digital SHA-1 esteja registada no Firebase. No APK entregue funciona. Numa compilação feita noutra máquina (chave de *debug* diferente) o botão Google falha, mas o registo e o login por e-mail funcionam. Para ativar o Google nessa máquina, enviar ao grupo o SHA-1 obtido com `./gradlew signingReport`.
 
@@ -111,7 +111,7 @@ Se faltar o `google-services.json`, a compilação falha com *"File google-servi
 3. **Firestore Database:** criar a base de dados em modo de produção.
 4. **Regras:** colar o conteúdo de `firestore.rules` no separador *Regras* e publicar. Este passo é obrigatório: as regras é que impõem a verificação do Cartão de Cidadão, e sem elas (ou com regras antigas) a verificação e os lobbies falham.
 5. **Definições do projeto → As tuas apps:** registar uma app Android com o pacote `pt.ubi.pdm.projeto` e a impressão digital SHA-1 (`./gradlew signingReport`, variante *debug*).
-6. Descarregar o `google-services.json` para `app/` (há um modelo em `app/google-services.json.example`) e compilar como na opção B.
+6. Descarregar o `google-services.json` do novo projeto para `app/` (substitui o que vem no repositório) e compilar como na opção B.
 
 Não são necessários índices compostos nem dados iniciais: as coleções (`users`, `lobbies` e subcoleções) são criadas pela própria app.
 
@@ -159,7 +159,7 @@ Limitações conhecidas: como a lógica de entrar/sair corre no cliente, qualque
 
 ## Segurança e ficheiros que não devem ser versionados
 
-O repositório não contém palavras-passe, chaves privadas nem contas de teste. Estão no `.gitignore`: `app/google-services.json`, `local.properties`, `.idea/`, `.gradle/`, `.kotlin/` e as pastas `build/`.
+O repositório não contém palavras-passe, chaves privadas nem contas de teste. Estão no `.gitignore`: `local.properties`, `.idea/`, `.gradle/`, `.kotlin/` e as pastas `build/`. O `app/google-services.json` está versionado de propósito, pelas razões indicadas na secção «Instalação e execução»: só tem identificadores do projeto, e quem protege os dados são as regras do Firestore.
 
 ## Limitações conhecidas
 
